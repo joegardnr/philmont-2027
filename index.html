@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Philmont 2027 Trek Finder — 9-Day Treks (9-1 to 9-8)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand" id="brandHome" role="button" tabindex="0" aria-label="Go to home">
+        <svg class="brand-mark" viewBox="0 0 40 44" aria-hidden="true">
+          <path d="M20 2 L35 28 L25 26 L20 42 L15 26 L5 28 Z" fill="#d49b27" stroke="#fffdf9" stroke-width="1.6" stroke-linejoin="round" />
+          <path d="M20 9 L28 24 L20 21 L12 24 Z" fill="#b84a27" />
+        </svg>
+        <div class="brand-text">
+          <span class="brand-title">Philmont 2027 Trek Finder</span>
+          <span class="brand-sub">9-Day Itineraries &bull; Treks 9-1 to 9-8</span>
+        </div>
+      </div>
+
+      <nav class="header-nav" aria-label="Main navigation">
+        <button class="nav-tab" data-nav="welcome">Home</button>
+        <button class="nav-tab" data-nav="quiz">Quiz</button>
+        <button class="nav-tab" data-nav="results" id="navResultsBtn" disabled>Rankings</button>
+        <button class="nav-tab" data-nav="browse">All 8 Treks</button>
+        <button class="btn-ghost-light btn-sm" id="resetBtn" title="Clear saved answers and restart">Start Over</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <!-- WELCOME VIEW -->
+    <section id="view-welcome" class="view active" aria-labelledby="welcomeTitle">
+      <div class="hero-card">
+        <div class="hero-badge">2027 Philmont Scout Ranch &bull; 9-Day Excursion</div>
+        <h1 id="welcomeTitle">Rank Your Philmont 2027 Treks</h1>
+        <p class="hero-lead">
+          Answer <strong>12 quick questions</strong> about the activities, peaks, and camp styles that fire you up most.
+          This tool will rank <strong>Treks 9-1 through 9-8</strong> and explain exactly <em>why</em> each trek landed where it did—ready to share with your crew advisor!
+        </p>
+
+        <div class="hero-actions">
+          <button class="btn btn-primary btn-lg" id="startQuizBtn">Start the Quiz (12 Questions) &rarr;</button>
+          <button class="btn btn-secondary btn-lg" id="resumeResultsBtn" hidden>View My Saved Rankings</button>
+          <button class="btn btn-outline btn-lg" id="welcomeBrowseBtn">Browse All 8 Treks</button>
+        </div>
+
+        <div class="hero-meta-grid">
+          <div class="meta-tile">
+            <span class="meta-label">Allowed Treks</span>
+            <span class="meta-value">9-1 through 9-8</span>
+            <span class="meta-note">Challenging (C) &amp; Rugged (R) only</span>
+          </div>
+          <div class="meta-tile">
+            <span class="meta-label">What to Pick</span>
+            <span class="meta-value">Top 4 Ranked</span>
+            <span class="meta-note">Ready to share with your crew</span>
+          </div>
+          <div class="meta-tile">
+            <span class="meta-label">Trek Length</span>
+            <span class="meta-value">9-Day Treks</span>
+            <span class="meta-note">37 to 52 miles total</span>
+          </div>
+          <div class="meta-tile">
+            <span class="meta-label">Excluded</span>
+            <span class="meta-value">9-9 to 9-12</span>
+            <span class="meta-note">Strenuous &amp; Super Strenuous</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-strip">
+        <h2>Smart Trek Selection Tips</h2>
+        <div class="tips-grid">
+          <div class="tip-item">
+            <span class="tip-num">1</span>
+            <div>
+              <strong>Activities First</strong>
+              <p>Focus on program highlights—rock climbing, shooting, mining, burro packing, astronomy, and feasts—to narrow down your favorites.</p>
+            </div>
+          </div>
+          <div class="tip-item">
+            <span class="tip-num">2</span>
+            <div>
+              <strong>Check Distance &amp; Camps</strong>
+              <p>Compare daily hiking mileage, climbs, staffed vs. dry camps, and elevations (37 mi Challenging up to 52 mi Rugged).</p>
+            </div>
+          </div>
+          <div class="tip-item">
+            <span class="tip-num">3</span>
+            <div>
+              <strong>Verified 2027 Guidebook</strong>
+              <p>Every trek summary here is sourced from the <em>2027 Philmont Itinerary Guidebook</em> (rev. 12/14/2026), including passthrough notes.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUIZ WIZARD VIEW -->
+    <section id="view-quiz" class="view" aria-labelledby="quizPrompt">
+      <div class="quiz-shell">
+        <div class="quiz-top">
+          <div class="quiz-progress-meta">
+            <span class="category-pill" id="quizCategory">Category</span>
+            <span class="progress-text" id="quizProgressText">Question 1 of 12</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="1" aria-valuemax="12" aria-valuenow="1" id="quizProgressBar">
+            <div class="progress-fill" id="quizProgressFill"></div>
+          </div>
+          <div class="step-dots" id="quizStepDots" aria-label="Question steps"></div>
+        </div>
+
+        <article class="quiz-card">
+          <h2 id="quizPrompt" class="quiz-prompt">Question prompt</h2>
+          <p id="quizDescription" class="quiz-description">Question description</p>
+          <div id="quizOptions" class="quiz-options"></div>
+          <p class="quiz-hint" id="quizHelperHint"></p>
+        </article>
+
+        <div class="quiz-footer">
+          <button class="btn btn-outline" id="quizPrevBtn">&larr; Back</button>
+          <div class="quiz-footer-right">
+            <span class="kbd-hint">Tip: Press <kbd>Enter</kbd> to continue</span>
+            <button class="btn btn-primary" id="quizNextBtn">Next &rarr;</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULTS VIEW -->
+    <section id="view-results" class="view" aria-labelledby="resultsTitle">
+      <div class="results-header">
+        <div>
+          <span class="hero-badge">Personalized Results &bull; 2027 Guidebook</span>
+          <h1 id="resultsTitle">Your Ranked Philmont Treks</h1>
+          <p class="results-sub" id="resultsSubtitle">Based on your answers, here are all 8 eligible treks (9-1 to 9-8) ranked with explanations.</p>
+        </div>
+        <div class="results-toolbar no-print">
+          <button class="btn btn-primary" id="copySummaryBtn">Copy Top 4 Summary</button>
+          <button class="btn btn-secondary" id="toggleTweakBtn">Adjust My Answers</button>
+          <button class="btn btn-outline" id="toggleCompareBtn">Compare Side-by-Side</button>
+          <button class="btn btn-outline" id="printResultsBtn">Print Rankings</button>
+        </div>
+      </div>
+
+      <div id="copyToast" class="copy-toast" role="status" aria-live="polite" hidden></div>
+
+      <!-- Inline Adjust Answers Drawer -->
+      <div id="tweakDrawer" class="panel-card tweak-drawer no-print" hidden>
+        <div class="panel-head">
+          <h2>Quick-Adjust Your Answers</h2>
+          <button class="btn btn-outline btn-sm" id="closeTweakBtn">Done</button>
+        </div>
+        <p class="panel-note">Change any preference below to watch the rankings and explanations update live.</p>
+        <div id="tweakGrid" class="tweak-grid"></div>
+      </div>
+
+      <!-- Top 4 Podium Banner -->
+      <div class="podium-card">
+        <div class="podium-head">
+          <h2>Recommended Top 4 Treks</h2>
+          <span class="podium-deadline">Ready to Share with Your Crew</span>
+        </div>
+        <div id="topFourGrid" class="top-four-grid"></div>
+      </div>
+
+      <!-- Side-by-Side Compare Drawer -->
+      <div id="compareSection" class="panel-card compare-section" hidden>
+        <div class="panel-head">
+          <h2>Side-by-Side Trek Comparison</h2>
+          <button class="btn btn-outline btn-sm no-print" id="closeCompareBtn">Hide Comparison</button>
+        </div>
+        <p class="panel-note no-print">Select 2 to 4 treks to compare directly (defaults to your Top 4):</p>
+        <div id="compareCheckboxes" class="compare-picker no-print"></div>
+        <div id="compareTableWrap" class="table-scroll"></div>
+      </div>
+
+      <!-- Ranked List: Top 4 -->
+      <div class="section-heading">
+        <h2>Top 4 Picks — Detailed Explanations</h2>
+      </div>
+      <div id="rankedTopFourList" class="trek-list"></div>
+
+      <!-- Ranked List: 5 to 8 -->
+      <div class="section-heading">
+        <h2>Other Treks (Ranked #5–#8)</h2>
+        <p class="section-sub">Included so you can see exactly why each one ranked below your Top 4—or promote a backup if you spot something cool.</p>
+      </div>
+      <div id="rankedRestList" class="trek-list"></div>
+    </section>
+
+    <!-- BROWSE ALL 8 TREKS VIEW -->
+    <section id="view-browse" class="view" aria-labelledby="browseTitle">
+      <div class="results-header">
+        <div>
+          <span class="hero-badge">2027 Eligible Pool (C &amp; R)</span>
+          <h1 id="browseTitle">Explore All 8 Treks (9-1 to 9-8)</h1>
+          <p class="results-sub">Filter by difficulty or signature activity and inspect full 9-day itineraries and elevation profiles.</p>
+        </div>
+        <div class="results-toolbar">
+          <button class="btn btn-primary" id="browseStartQuizBtn">Take the Quiz to Rank Them &rarr;</button>
+        </div>
+      </div>
+
+      <div class="filter-bar no-print">
+        <div class="filter-group">
+          <span class="filter-label">Difficulty:</span>
+          <button class="chip active" data-diff="all">All (8)</button>
+          <button class="chip" data-diff="C">Challenging (2)</button>
+          <button class="chip" data-diff="R">Rugged (6)</button>
+        </div>
+        <div class="filter-group" id="tagFilterGroup">
+          <span class="filter-label">Feature:</span>
+          <button class="chip active" data-tag="all">Any</button>
+          <button class="chip" data-tag="baldy">Baldy (12,441')</button>
+          <button class="chip" data-tag="mt-phillips">Mt. Phillips</button>
+          <button class="chip" data-tag="climbing">Rock Climbing</button>
+          <button class="chip" data-tag="valle-vidal">Valle Vidal</button>
+          <button class="chip" data-tag="chuckwagon">Chuckwagon</button>
+          <button class="chip" data-tag="muzzleloader">Muzzleloaders</button>
+          <button class="chip" data-tag="burro">Burro</button>
+          <button class="chip" data-tag="horses">Horses / Bikes</button>
+        </div>
+      </div>
+
+      <div id="browseList" class="trek-list"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      Data verified from the <em>2027 Philmont Itinerary Guidebook</em> (rev. 12/14/2026).
+      Always confirm final camp schedules, water, and program availability with Philmont Logistics upon arrival.
+    </p>
+  </footer>
+
+  <script src="treks-data.js" defer></script>
+  <script src="questions.js" defer></script>
+  <script src="scoring.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>

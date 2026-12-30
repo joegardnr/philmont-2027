@@ -1,0 +1,8 @@
+# Exclude source documents containing personal info or large PDFs
+*.eml
+*.pdf
+
+# OS metadata
+.DS_Store
+Thumbs.db
+desktop.ini
